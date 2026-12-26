@@ -3,6 +3,7 @@ import android.app.*; import android.os.*; import android.webkit.*; import andro
 public class Main extends Activity {
   WebView w; SQLiteDatabase db;
   public void onCreate(Bundle b){ super.onCreate(b);
+    getWindow().getDecorView().setBackgroundColor(0xff0a120f);
     db=openOrCreateDatabase("cargo.db",0,null); db.execSQL("CREATE TABLE IF NOT EXISTS store(id INTEGER PRIMARY KEY, data TEXT)");
     w=new WebView(this); WebSettings s=w.getSettings(); s.setJavaScriptEnabled(true); s.setGeolocationEnabled(true); s.setDomStorageEnabled(true);
     w.addJavascriptInterface(this,"Native");
