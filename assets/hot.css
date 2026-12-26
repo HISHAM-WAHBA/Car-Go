@@ -1,1 +1,6 @@
-/* Live UI tweaks applied automatically by the installed app. Keep CSS here. */
+/* Live UI tweaks applied automatically by the installed app. */
+html,body,main,#sp,#wl,*{scrollbar-width:none!important;-ms-overflow-style:none!important;scrollbar-color:transparent transparent!important}
+*::-webkit-scrollbar,html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!important;height:0!important;background:transparent!important}
+html,body{overflow-x:hidden!important;overscroll-behavior:none!important;-webkit-overflow-scrolling:touch}
+body{overflow-y:auto!important}
+#sp,#wl{overflow:hidden!important}

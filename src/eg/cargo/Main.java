@@ -5,7 +5,8 @@ public class Main extends Activity {
   public void onCreate(Bundle b){ super.onCreate(b);
     getWindow().getDecorView().setBackgroundColor(0xff0a120f);
     db=openOrCreateDatabase("cargo.db",0,null); db.execSQL("CREATE TABLE IF NOT EXISTS store(id INTEGER PRIMARY KEY, data TEXT)");
-    w=new WebView(this); WebSettings s=w.getSettings(); s.setJavaScriptEnabled(true); s.setGeolocationEnabled(true); s.setDomStorageEnabled(true);
+    w=new WebView(this); w.setVerticalScrollBarEnabled(false); w.setHorizontalScrollBarEnabled(false); w.setOverScrollMode(2);
+    WebSettings s=w.getSettings(); s.setJavaScriptEnabled(true); s.setGeolocationEnabled(true); s.setDomStorageEnabled(true);
     w.addJavascriptInterface(this,"Native");
     w.setWebChromeClient(new WebChromeClient(){ public void onGeolocationPermissionsShowPrompt(String o,GeolocationPermissions.Callback c){c.invoke(o,true,false);} });
     w.setWebViewClient(new WebViewClient(){ public boolean shouldOverrideUrlLoading(WebView v,String u){ if(u.startsWith("file:///android_asset/"))return false;
