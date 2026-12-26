@@ -1,0 +1,14 @@
+name: APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y aapt apksigner zipalign dalvik-exchange android-sdk-platform-23 openjdk-17-jdk-headless
+      - name: Restore signing keystore (if secret set)
+        env: {KS_B64: ${{ secrets.CARGO_KEYSTORE_B64 }}, KSPASS: ${{ secrets.CARGO_KEYSTORE_PASSWORD }}}
+        run: if [ -n "$KS_B64" ]; then echo "$KS_B64" | base64 -d > release.keystore; echo "Using stored signing key"; else echo "No stored key; build.sh will use a temporary one"; fi
+      - run: sh build.sh
+      - uses: actions/upload-artifact@v4
+        with: {name: CarGo, path: out/CarGo.apk}

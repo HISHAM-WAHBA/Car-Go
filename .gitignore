@@ -1,0 +1,18 @@
+# Signing keys - NEVER commit
+*.keystore
+*.jks
+release.keystore
+
+# Build output
+/out/
+admin-app/out/
+
+# Local secrets / config
+.env
+*.local
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
