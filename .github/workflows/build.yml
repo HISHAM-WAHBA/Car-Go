@@ -3,6 +3,8 @@ on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y aapt apksigner zipalign dalvik-exchange android-sdk-platform-23 openjdk-17-jdk-headless
@@ -14,3 +16,7 @@ jobs:
       - run: sh build.sh
       - uses: actions/upload-artifact@v4
         with: {name: CarGo, path: out/CarGo.apk}
+      - name: Publish APK as release download
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "build-${{ github.run_number }}" out/CarGo.apk --title "CAR GO build ${{ github.run_number }}" --notes "نسخة تجربة من GitHub Actions" --target ${{ github.sha }}
