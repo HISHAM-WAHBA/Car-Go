@@ -396,5 +396,5 @@ window.alert=toast;
 function toggleLang(){D.lang=D.lang=='en'?'ar':'en';save();N?N.reload():location.reload()}
 function skipSp(){clearTimeout(spt);endSp()}
 function wnext(n){if(n==9||wstep>=2){D.wel=1;save();$('wl').classList.remove('on');return}wstep=n;document.querySelectorAll('.wsl').forEach((e,i)=>e.classList.toggle('on',i==n));document.querySelectorAll('.wd i').forEach((e,i)=>e.classList.toggle('on',i==n))}
-sync();render();if(tok())authMe();spt=setTimeout(endSp,D.wel?900:1300);
+sync();render();if(tok())authMe();spt=setTimeout(endSp,D.wel?1900:2300);
 </script><script src="lang.js"></script></html>
